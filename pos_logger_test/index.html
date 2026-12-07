@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kart Telemetry Logger (MVP)</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #111; color: #eee; text-align: center; }
+    button { width: 100%; padding: 20px; font-size: 1.2rem; margin: 10px 0; border: none; border-radius: 8px; font-weight: bold; }
+    #btnStart { background: #28a745; color: white; }
+    #btnStop { background: #dc3545; color: white; }
+    #btnDownload { background: #007bff; color: white; }
+    button:disabled { background: #555; color: #999; }
+    .status { background: #222; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: left; font-family: monospace; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <h2>Kart Data Logger</h2>
+  <button id="btnStart">計測スタート</button>
+  <button id="btnStop" disabled>計測ストップ</button>
+  <button id="btnDownload" disabled>CSVダウンロード</button>
+
+  <div class="status" id="statusDisplay">
+    状態: 待機中<br>
+    記録件数: 0 件<br>
+    速度: -- km/h<br>
+    加速度(X/Y/Z): -- / -- / --
+  </div>
+
+  <script>
+    let isRecording = false;
+    let logs = [];
+    let watchId = null;
+    let recordTimer = null;
+    let wakeLock = null;
+
+    // 最新のセンサー値を保持する変数
+    let currentGps = { lat: '', lng: '', speed: '', accuracy: '' };
+    let currentMotion = { ax: '', ay: '', az: '', gx: '', gy: '', gz: '' };
+
+    const btnStart = document.getElementById('btnStart');
+    const btnStop = document.getElementById('btnStop');
+    const btnDownload = document.getElementById('btnDownload');
+    const statusDisplay = document.getElementById('statusDisplay');
+
+    // 日本時間（JST: +09:00）のISO形式文字列を生成
+    function toJstIsoString(date = new Date()) {
+      const jst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+      const pad = (n, len = 2) => String(n).padStart(len, '0');
+      const year = jst.getUTCFullYear();
+      const month = pad(jst.getUTCMonth() + 1);
+      const day = pad(jst.getUTCDate());
+      const hours = pad(jst.getUTCHours());
+      const minutes = pad(jst.getUTCMinutes());
+      const seconds = pad(jst.getUTCSeconds());
+      const ms = pad(jst.getUTCMilliseconds(), 3);
+      return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}.${ms}+09:00`;
+    }
+
+    // 画面スリープ防止（Wake Lock）
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLock = await navigator.wakeLock.request('screen');
+        }
+      } catch (err) {
+        console.warn('Wake Lock error:', err);
+      }
+    }
+
+    // 加速度・ジャイロのイベントリスナー
+    function handleMotion(event) {
+      // 重力除外の加速度が取れれば優先、なければ重力込みを使用
+      const acc = event.acceleration && event.acceleration.x !== null 
+                  ? event.acceleration 
+                  : event.accelerationIncludingGravity;
+      const rot = event.rotationRate;
+
+      if (acc) {
+        currentMotion.ax = acc.x ? acc.x.toFixed(3) : '';
+        currentMotion.ay = acc.y ? acc.y.toFixed(3) : '';
+        currentMotion.az = acc.z ? acc.z.toFixed(3) : '';
+      }
+      if (rot) {
+        currentMotion.gx = rot.alpha ? rot.alpha.toFixed(3) : '';
+        currentMotion.gy = rot.beta ? rot.beta.toFixed(3) : '';
+        currentMotion.gz = rot.gamma ? rot.gamma.toFixed(3) : '';
+      }
+    }
+
+    // 計測開始
+    btnStart.addEventListener('click', async () => {
+      if (!navigator.geolocation) {
+        alert('このブラウザはGPSに対応していません。');
+        return;
+      }
+
+      logs = [];
+      isRecording = true;
+      btnStart.disabled = true;
+      btnStop.disabled = false;
+      btnDownload.disabled = true;
+
+      await requestWakeLock();
+
+      // GPS監視開始（高精度モード）
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          currentGps.lat = pos.coords.latitude;
+          currentGps.lng = pos.coords.longitude;
+          // m/s を km/h に変換
+          currentGps.speed = pos.coords.speed !== null ? (pos.coords.speed * 3.6).toFixed(2) : '';
+          currentGps.accuracy = pos.coords.accuracy ? pos.coords.accuracy.toFixed(1) : '';
+        },
+        (err) => console.warn('GPS Error:', err),
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 5000 }
+      );
+
+      // モーションセンサー監視開始
+      window.addEventListener('devicemotion', handleMotion);
+
+      // 100ms（10Hz）ごとに現在のスナップショットを配列へ保存
+      recordTimer = setInterval(() => {
+        if (!isRecording) return;
+        const now = toJstIsoString();
+        logs.push({
+          timestamp: now,
+          ...currentGps,
+          ...currentMotion
+        });
+
+        // 画面表示更新（負荷軽減のため5回に1回＝0.5秒ごとに描画）
+        if (logs.length % 5 === 0) {
+          statusDisplay.innerHTML = `
+            状態: <span style="color:#28a745;">計測中...</span><br>
+            記録件数: ${logs.length} 件<br>
+            速度: ${currentGps.speed || '--'} km/h (精度: ${currentGps.accuracy}m)<br>
+            加速度(X/Y/Z): ${currentMotion.ax} / ${currentMotion.ay} / ${currentMotion.az}
+          `;
+        }
+      }, 100);
+    });
+
+    // 計測停止
+    btnStop.addEventListener('click', () => {
+      isRecording = false;
+      clearInterval(recordTimer);
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      window.removeEventListener('devicemotion', handleMotion);
+      if (wakeLock !== null) {
+        wakeLock.release().then(() => { wakeLock = null; });
+      }
+
+      btnStart.disabled = false;
+      btnStop.disabled = true;
+      btnDownload.disabled = logs.length === 0;
+
+      statusDisplay.innerHTML = `
+        状態: 停止完了<br>
+        総記録件数: ${logs.length} 件<br>
+        「CSVダウンロード」を押して保存してください。
+      `;
+    });
+
+    // CSV出力・ダウンロード
+    btnDownload.addEventListener('click', () => {
+      if (logs.length === 0) return;
+
+      const headers = ['timestamp', 'lat', 'lng', 'speed_kmh', 'gps_accuracy_m', 'acc_x', 'acc_y', 'acc_z', 'gyro_alpha', 'gyro_beta', 'gyro_gamma'];
+      const csvRows = [headers.join(',')];
+
+      for (const row of logs) {
+        const values = [
+          row.timestamp,
+          row.lat,
+          row.lng,
+          row.speed,
+          row.accuracy,
+          row.ax,
+          row.ay,
+          row.az,
+          row.gx,
+          row.gy,
+          row.gz
+        ];
+        csvRows.push(values.join(','));
+      }
+
+      const csvString = csvRows.join('\n');
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const fileName = `kart_log_${toJstIsoString().replace(/[:.]/g, '-')}.csv`;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
