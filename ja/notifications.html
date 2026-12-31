@@ -24,15 +24,6 @@
     .update-badge { background-color: var(--pico-primary-background); color: var(--pico-primary-inverse); padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-size: 0.8em; margin-right: 0.5rem; }
   </style>
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QRL0ZQLYY6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-QRL0ZQLYY6');
-</script>
 <body>
   <main class="container">
     
@@ -46,6 +37,23 @@
 
     <!-- お知らせ一覧部分 -->
     <section>
+
+      <!-- 記事（v1.1.2 リリース） -->
+      <article>
+        <header>
+          <span class="date-label">2026年12月31日</span>
+          <strong><span class="update-badge">Update</span>HugeDiff v1.1.2 を公開しました</strong>
+        </header>
+        <p>今回のアップデートでは、テキスト比較・フォルダ比較の精度と安定性を大幅に改善したほか、バージョンアップ時の設定引き継ぎやマルチモニタ環境への対応、配布ファイル容量の削減を行っています。</p>
+        
+        <h4>主なアップデート内容</h4>
+        <ul>
+          <li><strong>テキスト比較の精度・検索・操作性を改善：</strong> 異なる文字コードのファイル同士での比較精度を改善したほか、連続変更ブロックのペアリング崩れや検索ハイライト・<code>Alt + ←</code> 等の操作不具合を修正しました。</li>
+          <li><strong>フォルダ比較の安定性を向上：</strong> 循環リンク（ジャンクション等）を含むフォルダや同名ファイル／フォルダ混在時の比較処理を修正し、キャンセル・進捗表示の精度を向上させました。</li>
+          <li><strong>クラッシュ・リソースリーク対策とエクスポート改善：</strong> 検索・比較中の切替時に発生しうるクラッシュやファイルロック残留を修正し、差分エクスポートのファイル保存処理とエラー通知を改善しました。</li>
+        </ul>
+        <p>最新版のダウンロードおよび詳細な仕様については、トップページをご確認ください。</p>
+      </article>
 
       <!-- 記事（v1.1.1 リリース） -->
       <article>

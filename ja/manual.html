@@ -231,6 +231,8 @@
         
         <img src="img/text-diff.png" alt="テキスト比較画面" style="max-width:100%; border-radius:8px; border:1px solid #E5E7EB;" />
 
+        <p>ツールバー左側の検索バーからキーワード検索ができ、対象範囲を「すべて」「左のみ」「右のみ」から切り替えられます。</p>
+
         <p>便利なキーボードショートカット:</p>
         <div class="shortcut-grid">
             <div class="shortcut-item">
@@ -241,6 +243,26 @@
                 <span>前の変更箇所へジャンプ</span>
                 <kbd>Ctrl + ↑</kbd>
             </div>
+            <div class="shortcut-item">
+                <span>次の検索結果へジャンプ</span>
+                <kbd>F3</kbd>
+            </div>
+            <div class="shortcut-item">
+                <span>前の検索結果へジャンプ</span>
+                <kbd>Shift + F3</kbd>
+            </div>
+            <div class="shortcut-item">
+                <span>検索をクリア / 一覧へ戻る</span>
+                <kbd>Esc</kbd>
+            </div>
+            <div class="shortcut-item">
+                <span>前の画面へ戻る</span>
+                <kbd>Alt + ←</kbd>
+            </div>
+        </div>
+        <div class="pro-tip">
+            <i class="fa-solid fa-lightbulb"></i>
+            <p>検索入力欄では <kbd>Enter</kbd> キーでも次の検索結果へ移動できます。前の画面へ戻る操作は、マウスのサイドボタン（戻る）にも対応しています。</p>
         </div>
     </div>
 
@@ -252,8 +274,8 @@
         <img src="img/export-diff.png" alt="エクスポート画面" style="max-width:100%; border-radius:8px; border:1px solid #E5E7EB;" />
  
         <ul>
-            <li><strong>条件を絞って抽出：</strong> 「追加された行だけ」「変更された行だけ」など、必要な差分情報だけをフィルタリングして出力可能です。</li>
-            <li><strong>出力先の選択：</strong> 抽出したテキストデータは、そのままクリップボードにコピーするか、テキストファイル（.txt）として保存できます。レビュー時の共有証跡としてご活用ください。</li>
+            <li><strong>条件を絞って抽出：</strong> 「追加された行だけ」「変更された行だけ」など必要な差分だけをフィルタリングでき、「変更前」「変更後」のチェックボックスで変更行の出力対象を個別にON/OFFできます。「状態タグを含める」の切り替えにも対応しています。</li>
+            <li><strong>出力先の選択：</strong> 抽出したテキストデータは、そのままクリップボードにコピーするか、テキストファイル（.txt）として保存できます。プレビュー表示は先頭1,000行までですが、「全コピー」「ファイル保存」では全件出力が可能です（データが非常に大きくクリップボード上限を超える場合は「ファイル保存」をご利用ください）。</li>
         </ul>
     </div>
 
@@ -273,9 +295,8 @@
         <h2 class="step-title"><i class="fa-solid fa-gear"></i> 6. 各種設定とアップデート通知</h2>
         <p>画面右上のアイコンから、HugeDiffの動作環境をカスタマイズできます。</p>
         <ul>
-            <li><strong>テーマ変更:</strong> 目の負担を軽減する「ダークモード（暗色）」と、標準的な「ライトモード（明色）」を切り替えられます。</li>
-            <li><strong>言語設定:</strong> UIの表示言語を「日本語」または「英語」に変更できます。</li>
-            <li><strong>お知らせ通知:</strong> アプリの最新バージョン情報や重要なお知らせを受信できます（バッジが表示されている時はご確認ください）。</li>
+            <li><strong>テーマ変更・言語設定:</strong> 「🎨 テーマ」ボタンから設定ウィンドウを開き、目の負担を軽減する「ダークモード（暗色）」と標準的な「ライトモード（明色）」の切り替え、およびUI表示言語（「日本語」/「English」）の変更を行えます。</li>
+            <li><strong>お知らせ通知:</strong> 「🔔 お知らせ」ボタンからアプリの最新バージョン情報や重要なお知らせを確認できます（赤いバッジが表示されている時はご確認ください）。</li>
         </ul>
     </div>
 

@@ -23,15 +23,6 @@
     .update-badge { background-color: var(--pico-primary-background); color: var(--pico-primary-inverse); padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-size: 0.8em; margin-right: 0.5rem; }
   </style>
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QRL0ZQLYY6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-QRL0ZQLYY6');
-</script>
 <body>
   <main class="container">
     
@@ -46,6 +37,23 @@
     <!-- News List -->
     <section>
       
+      <!-- Article (v1.1.2 Release) -->
+      <article>
+        <header>
+          <span class="date-label">December 31, 2026</span>
+          <strong><span class="update-badge">Update</span>HugeDiff v1.1.2 Released</strong>
+        </header>
+        <p>This update significantly improves the accuracy and stability of text and folder comparisons, while also adding settings migration across updates, multi-monitor support, and a smaller distribution package size.</p>
+        
+        <h4>Key Updates</h4>
+        <ul>
+          <li><strong>Improved Text Diff Accuracy, Search &amp; Usability:</strong> Enhanced comparison accuracy across files with different character encodings, and fixed line-pairing issues in consecutive modified blocks, search highlighting, and navigation shortcuts such as <code>Alt + &larr;</code>.</li>
+          <li><strong>Improved Folder Diff Stability:</strong> Fixed handling of folders containing cyclic links (such as junctions) and mixed same-name files/folders, and improved cancellation and progress reporting accuracy.</li>
+          <li><strong>Crash &amp; Resource Leak Fixes and Export Improvements:</strong> Fixed potential crashes and lingering file locks when switching views during background search or comparison, and improved file saving and error reporting during diff export.</li>
+        </ul>
+        <p>Please visit our <a href="index.html">homepage</a> to download the latest version and view detailed specifications.</p>
+      </article>
+
       <!-- Article (v1.1.1 Release) -->
       <article>
         <header>

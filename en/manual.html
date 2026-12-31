@@ -232,6 +232,8 @@
         
         <img src="../en/img/text-diff.png" alt="Text Diff Screen" style="max-width:100%; border-radius:8px; border:1px solid #E5E7EB;" />
 
+        <p>Use the search box on the left side of the toolbar to search by keyword, and narrow the scope to "All", "Left", or "Right".</p>
+
         <p>Useful Keyboard Shortcuts:</p>
         <div class="shortcut-grid">
             <div class="shortcut-item">
@@ -242,6 +244,26 @@
                 <span>Jump to previous change</span>
                 <kbd>Ctrl + ↑</kbd>
             </div>
+            <div class="shortcut-item">
+                <span>Jump to next search result</span>
+                <kbd>F3</kbd>
+            </div>
+            <div class="shortcut-item">
+                <span>Jump to previous search result</span>
+                <kbd>Shift + F3</kbd>
+            </div>
+            <div class="shortcut-item">
+                <span>Clear search / return to grid</span>
+                <kbd>Esc</kbd>
+            </div>
+            <div class="shortcut-item">
+                <span>Go back to previous view</span>
+                <kbd>Alt + ←</kbd>
+            </div>
+        </div>
+        <div class="pro-tip">
+            <i class="fa-solid fa-lightbulb"></i>
+            <p><strong>Pro Tip:</strong> Pressing <kbd>Enter</kbd> in the search box also jumps to the next match. You can also use your mouse's Back button to return to the previous view.</p>
         </div>
     </div>
 
@@ -253,8 +275,8 @@
         <img src="../en/img/export-diff.png" alt="Export Screen" style="max-width:100%; border-radius:8px; border:1px solid #E5E7EB;" />
  
         <ul>
-            <li><strong>Filter your export:</strong> Extract exactly what you need by filtering conditions (e.g., "Export added lines only" or "Export modified lines only").</li>
-            <li><strong>Export options:</strong> Copy the extracted data directly to your clipboard, or save it as a text file (.txt). Perfect for sharing diffs during code reviews.</li>
+            <li><strong>Filter your export:</strong> Extract exactly what you need by filtering conditions (e.g., "Added" or "Changed" only). Use the "Before" and "After" checkboxes to individually toggle output for modified lines, and toggle "Include status tags" as needed.</li>
+            <li><strong>Export options:</strong> Copy the extracted data directly to your clipboard or save it as a text file (.txt). The preview shows up to the first 1,000 lines, while "Copy All" and "Save to File" export every line (use "Save to File" if the data exceeds clipboard limits).</li>
         </ul>
     </div>
 
@@ -272,11 +294,10 @@
     <!-- Step 6 -->
     <div class="step-card">
         <h2 class="step-title"><i class="fa-solid fa-gear"></i> 6. Settings & Notifications</h2>
-        <p>Customize your HugeDiff environment using the icons in the top right corner.</p>
+        <p>Customize your HugeDiff environment using the buttons in the top right corner.</p>
         <ul>
-            <li><strong>Theme Switching:</strong> Switch between "Dark Mode" to reduce eye strain and the standard "Light Mode".</li>
-            <li><strong>Language Settings:</strong> Toggle the UI language natively between "English" and "Japanese".</li>
-            <li><strong>Update Notifications:</strong> Receive the latest release notes and important announcements (make sure to check if a red notification badge appears).</li>
+            <li><strong>Theme Switching &amp; Language Settings:</strong> Click the "🎨 Theme" button to open the Settings window, where you can switch between "Dark" Mode and standard "Light" Mode, as well as toggle the UI language between "English" and "日本語".</li>
+            <li><strong>Update Notifications:</strong> Click the "Notifications" button to view the latest release notes and important announcements (make sure to check when a red notification badge appears).</li>
         </ul>
     </div>
 
